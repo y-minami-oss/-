@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1年間の内製化プラン</title>
+<meta name="claude:search" content="ナイトレジャー企業向けに、SNS運用を1年かけて内製化していく提案を1枚にまとめた営業資料です。撮影・企画・編集を四半期ごとに順に引き渡し、費用を段階的に下げる流れと、必要なカメラマンの条件、求人媒体費を人件費に振り替える考え方を示しています。A4縦1枚のペラ資料で、印刷してそのまま商談に出せます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* A4縦1枚の提案書。墨色の紙面に真鍮色のアクセント1色。紙に寄せた単一テーマ。 */
+:root{
+  --ink:#1c2024;
+  --ink-soft:#4a5158;
+  --ink-faint:#878f97;
+  --paper:#ffffff;
+  --backdrop:#d9d6d0;
+  --rule:#d8dadd;
+  --brass:#8a6a2f;
+  --brass-tint:#f3ece0;
+  --band:#22272c;
+  color-scheme:light;
+  --serif:"Noto Serif JP",'Hiragino Mincho ProN','Yu Mincho',serif;
+  --sans:"Noto Sans JP",'Hiragino Sans','Yu Gothic',sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--backdrop);
+  font-family:var(--sans);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  padding:24px 16px;
+}
+.sheet{
+  width:210mm;max-width:100%;min-height:297mm;
+  margin:0 auto;background:var(--paper);
+  padding:12mm 14mm 10mm;
+  box-shadow:0 2px 28px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;gap:4.5mm;
+}
+
+/* ヘッダー */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;
+  border-bottom:2px solid var(--band);padding-bottom:4mm;}
+.head h1{font-family:var(--serif);font-weight:700;font-size:25px;line-height:1.3;
+  margin:0;letter-spacing:.02em;text-wrap:balance;}
+.head .to{font-size:11.5px;color:var(--ink-soft);margin:0 0 5px;letter-spacing:.06em;}
+.head .by{text-align:right;font-size:10.5px;color:var(--ink-faint);line-height:1.8;white-space:nowrap;}
+.head .by strong{display:block;font-size:12px;color:var(--ink);font-weight:700;letter-spacing:.04em;}
+
+/* リード */
+.lead{display:grid;grid-template-columns:auto 1fr;gap:0 6mm;align-items:start;}
+.quote{border-left:3px solid var(--brass);padding:1mm 0 1mm 4mm;
+  font-family:var(--serif);font-size:13px;line-height:1.85;color:var(--ink);}
+.lead p{margin:0;font-size:11.5px;line-height:1.95;color:var(--ink-soft);}
+.lead p b{color:var(--ink);font-weight:700;}
+
+h2{font-family:var(--serif);font-size:13.5px;margin:0 0 2.5mm;letter-spacing:.04em;
+  display:flex;align-items:center;gap:3mm;}
+h2::after{content:"";flex:1;height:1px;background:var(--rule);}
+
+/* フェーズ */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;}
+.ph{border:1px solid var(--rule);border-top:3px solid var(--band);padding:3mm 2.5mm;
+  display:flex;flex-direction:column;gap:2mm;}
+.ph:nth-child(2){border-top-color:#49535c;}
+.ph:nth-child(3){border-top-color:#7b848c;}
+.ph:nth-child(4){border-top-color:var(--brass);}
+.ph .q{font-size:9.5px;color:var(--ink-faint);letter-spacing:.12em;font-weight:500;}
+.ph .mo{font-family:var(--serif);font-size:14px;font-weight:700;line-height:1.2;}
+.ph .hand{font-size:11px;font-weight:700;line-height:1.5;color:var(--ink);
+  background:var(--brass-tint);padding:1.5mm 2mm;border-radius:2px;}
+.ph .tp{font-size:9.5px;line-height:1.7;color:var(--ink-soft);margin:0;}
+.ph .tp span{display:block;color:var(--ink-faint);font-size:8.5px;letter-spacing:.08em;margin-bottom:.5mm;}
+.costbar{display:flex;align-items:center;gap:2mm;margin-top:auto;padding-top:2mm;}
+.costbar .track{flex:1;height:5px;background:#e8e9eb;border-radius:3px;overflow:hidden;}
+.costbar .track i{display:block;height:100%;background:var(--band);border-radius:3px;}
+.ph:nth-child(4) .track i{background:var(--brass);}
+.costbar .lab{font-size:9px;color:var(--ink-faint);white-space:nowrap;}
+
+/* 2カラム */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:7mm;}
+
+.req{display:flex;flex-direction:column;gap:2mm;}
+.req .row{display:grid;grid-template-columns:auto 1fr;gap:3mm;align-items:baseline;
+  border-bottom:1px dotted var(--rule);padding-bottom:1.8mm;}
+.req .k{font-size:11px;font-weight:700;white-space:nowrap;}
+.req .v{font-size:9.5px;color:var(--ink-soft);line-height:1.65;margin:0;}
+.note{font-size:9.5px;color:var(--ink-soft);line-height:1.75;margin:1mm 0 0;}
+.note b{color:var(--brass);font-weight:700;}
+
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;}
+th,td{text-align:left;padding:2mm 1.5mm;font-size:10px;border-bottom:1px solid var(--rule);}
+th{font-size:9px;color:var(--ink-faint);font-weight:500;letter-spacing:.06em;}
+td.num{text-align:right;font-weight:700;font-size:13px;font-family:var(--serif);}
+tr.hl td{background:var(--brass-tint);}
+tr.hl td.num{color:var(--brass);}
+
+.sublead{font-size:10px;color:var(--ink-soft);margin:0 0 3mm;line-height:1.7;}
+.sublead b{color:var(--ink);font-weight:700;}
+.items{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm;}
+.it{border-left:2px solid var(--brass);padding:0 0 0 2.5mm;}
+.it .when{font-size:8.5px;color:var(--brass);letter-spacing:.08em;font-weight:700;margin-bottom:.8mm;}
+.it .what{font-size:10px;line-height:1.5;font-weight:500;}
+
+/* フッター2枠 */
+.foot{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;margin-top:auto;}
+.box{border:1px solid var(--rule);padding:3.5mm 4mm;}
+.box.dark{background:var(--band);border-color:var(--band);color:#eceef0;}
+.box h3{font-family:var(--serif);font-size:11.5px;margin:0 0 2mm;letter-spacing:.04em;}
+.box.dark h3{color:#fff;}
+.box p{margin:0;font-size:9.5px;line-height:1.8;color:var(--ink-soft);}
+.box.dark p{color:#c3c8cd;}
+.box.dark b{color:#fff;}
+
+.ask{font-size:9.5px;color:var(--ink-faint);line-height:1.8;margin:0;
+  border-top:1px solid var(--rule);padding-top:3mm;}
+.ask b{color:var(--ink);font-weight:700;}
+
+@media (max-width:760px){
+  body{padding:12px 8px;}
+  .sheet{width:100%;min-height:0;padding:20px 16px;gap:22px;}
+  .head{flex-direction:column;align-items:flex-start;gap:8px;}
+  .head .by{text-align:left;}
+  .lead{grid-template-columns:1fr;gap:10px;}
+  .phases{grid-template-columns:1fr 1fr;}
+  .cols,.foot{grid-template-columns:1fr;gap:20px;}
+  .items{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:400px){ .phases{grid-template-columns:1fr;} }
+
+@page{size:A4 portrait;margin:0;}
+@media print{
+  body{background:#fff;padding:0;}
+  .sheet{box-shadow:none;width:210mm;min-height:297mm;}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="head">
+    <div>
+      <p class="to">永遠グループ　恭子ママ様</p>
+      <h1>1年間の内製化プラン</h1>
+    </div>
+    <div class="by"><strong>トレプロ</strong>2026年12月</div>
+  </header>
+
+  <section class="lead">
+    <blockquote class="quote">「自分たちの色ややり方で<br>伸ばしていきたい」<br>「理想の店舗を作った上で勝ちたい」</blockquote>
+    <p>この方針に、外から企画を持ち込む運用は合いません。企画を立てるのをやめ、<b>理想の店舗ができあがるまでの1年を、そのまま記録していく</b>形に切り替えます。<br>
+    必要なのは、撮影日に来る撮影班ではなく、<b>現場に居続けるカメラマン</b>です。この体制に移ると運用の主導権が御社に移り、<b>1年かけて費用を段階的に下げられます。</b></p>
+  </section>
+
+  <section>
+    <h2>4つのフェーズ</h2>
+    <div class="phases">
+      <div class="ph">
+        <div class="q">PHASE 1</div>
+        <div class="mo">1〜3月</div>
+        <div class="hand">カメラマンを<br>入れて並走</div>
+        <p class="tp"><span>トレプロ</span>撮影・編集・企画・分析<br>＋撮り方の引き継ぎ</p>
+        <div class="costbar"><div class="track"><i style="width:100%"></i></div><div class="lab">現行</div></div>
+      </div>
+      <div class="ph">
+        <div class="q">PHASE 2</div>
+        <div class="mo">4〜6月</div>
+        <div class="hand">撮影を<br>内製化</div>
+        <p class="tp"><span>トレプロ</span>編集・企画・分析<br>＋月1回の撮影同行</p>
+        <div class="costbar"><div class="track"><i style="width:78%"></i></div><div class="lab">1段階減</div></div>
+      </div>
+      <div class="ph">
+        <div class="q">PHASE 3</div>
+        <div class="mo">7〜9月</div>
+        <div class="hand">企画の判断を<br>引き渡し</div>
+        <p class="tp"><span>トレプロ</span>編集・分析<br>＋企画レビュー</p>
+        <div class="costbar"><div class="track"><i style="width:55%"></i></div><div class="lab">2段階減</div></div>
+      </div>
+      <div class="ph">
+        <div class="q">PHASE 4</div>
+        <div class="mo">10〜12月</div>
+        <div class="hand">編集の<br>内製化に着手</div>
+        <p class="tp"><span>トレプロ</span>分析・月次方針<br>・数値レポート</p>
+        <div class="costbar"><div class="track"><i style="width:32%"></i></div><div class="lab">3段階減</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h2>ご用意いただくカメラマン</h2>
+      <div class="req">
+        <div class="row"><div class="k">週3〜4日</div><p class="v">営業時間中に入れること。事件は営業中に起きます</p></div>
+        <div class="row"><div class="k">スマホで可</div><p class="v">過去に最も伸びた動画もスマホ撮影。機材は問いません</p></div>
+        <div class="row"><div class="k">線引きの判断</div><p class="v">お客様・顔出しNGのキャストを現場で即座に判断できること</p></div>
+        <div class="row"><div class="k">店を知っている</div><p class="v">誰と誰の会話が意味を持つかが分かること</p></div>
+      </div>
+      <p class="note"><b>社員・アルバイトとの兼務を推奨します。</b>撮影日だけ来る外部のカメラマンでは、現行と変わりません。</p>
+    </section>
+
+    <section>
+      <h2>費用の考え方</h2>
+      <table>
+        <thead><tr><th>期間</th><th>求人媒体</th><th style="text-align:right">月平均応募</th></tr></thead>
+        <tbody>
+          <tr><td>2024年1月〜2026年4月<br><span style="color:var(--ink-faint);font-size:9px">28ヶ月</span></td><td>なし</td><td class="num">30.3<span style="font-size:9px;font-weight:400">件</span></td></tr>
+          <tr class="hl"><td>2026年5月〜11月<br><span style="color:var(--ink-faint);font-size:9px">6ヶ月</span></td><td>あり</td><td class="num">29.0<span style="font-size:9px;font-weight:400">件</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>媒体を再開しても、応募数は増えていません。</b>媒体費をカメラマンの人件費に振り替えれば、新規の持ち出しなく内製化に移れます。投稿の本数と鮮度が上がる分、応募への効果はこちらのほうが見込めます。</p>
+    </section>
+  </div>
+
+
+  <section class="shoot">
+    <h2>1年目に撮るもの</h2>
+    <p class="sublead">企画を立てる必要はありません。<b>すでに決まっている出来事を押さえるだけです。</b>　12月17日に撮影したリサさんへの面談22分が、<b>この形がすでに機能することの証明</b>です。企画を立てず、起きていることを撮っただけで、過去に最も伸びた動画の条件を満たしていました。</p>
+    <div class="items">
+      <div class="it"><div class="when">1月7日</div><div class="what">全店舗へのお年玉</div></div>
+      <div class="it"><div class="when">通年</div><div class="what">ママの指導</div></div>
+      <div class="it"><div class="when">通年</div><div class="what">新人の入店から独り立ちまで</div></div>
+      <div class="it"><div class="when">通年</div><div class="what">恭子ママとおとちゃんの親子シリーズ</div></div>
+      <div class="it"><div class="when">随時</div><div class="what">店舗の改装・新しい取り組み</div></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="box dark">
+      <h3>1年後も、分析だけはお任せください</h3>
+      <p>伸びる・伸びないの判断には数百本単位の比較が要ります。トレプロには<b>617本分の分析結果</b>があり、他業種・他地域との比較軸も持っています。「このシリーズはもう効いていません」という判断は、身内の目では下しにくいものです。<b>撮影と企画を内製化し、判断だけ外に置く。これが1年後に目指す形です。</b></p>
+    </div>
+    <div class="box">
+      <h3>内製化ありきでは進めません</h3>
+      <p>再生数を予測できる唯一の指標はフル視聴率で、これは編集よりも撮影時の密度で決まります。<br>カメラマン単独で撮った分のフル視聴率が現行水準を下回った場合、<b style="color:var(--ink)">撮影同行を元に戻し、費用も据え置きとします。</b></p>
+    </div>
+  </div>
+
+  <p class="ask"><b>ご確認いただきたいこと</b>　①カメラマンを1名、社内で確保できるか（兼務可）　②求人媒体を止めて、その費用を人件費に振り替えられるか　③1年後、分析だけの契約で継続いただく意向があるか</p>
+
+</div>
+</body>
+</html>
